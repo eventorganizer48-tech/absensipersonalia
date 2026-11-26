@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Admin | Sidogiri Expo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="auth-page">
+  <a class="back-home" href="index.html">← Kembali ke halaman utama</a>
+  <main class="auth-layout">
+    <section class="auth-intro"><span class="brand-mark large">SE</span><span class="eyebrow">SIDOGIRI EXPO</span><h1>Kelola kehadiran.<br><em>Atur pekerjaan.</em></h1><p>Masuk untuk mengelola sistem absensi dan tugas harian panitia.</p></section>
+    <section class="auth-card">
+      <div class="auth-tabs"><button class="tab active" id="loginTab" type="button">Masuk</button><button class="tab" id="registerTab" type="button">Daftar admin</button></div>
+      <h2 id="formTitle">Selamat datang kembali</h2><p class="form-subtitle" id="formSubtitle">Masuk menggunakan akun administrator.</p>
+      <form id="authForm">
+        <label id="nameLabel" class="hidden" for="fullName">Nama lengkap</label>
+        <input id="fullName" class="hidden" type="text" autocomplete="name" placeholder="Nama lengkap">
+        <label for="email">Email</label><input id="email" type="email" required autocomplete="email" placeholder="nama@email.com">
+        <label for="password">Password</label><input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="Minimal 8 karakter">
+        <button class="button button-primary full-width" id="submitButton" type="submit">Masuk</button>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+      <p class="security-note">Pendaftaran admin baru memerlukan persetujuan admin utama sebelum memperoleh akses dashboard.</p>
+    </section>
+  </main>
+  <script>
+    // Tab tetap dapat berpindah meskipun modul autentikasi gagal dimuat.
+    window.authMode = "login";
+    (() => {
+      const loginTab = document.getElementById("loginTab");
+      const registerTab = document.getElementById("registerTab");
+      const title = document.getElementById("formTitle");
+      const subtitle = document.getElementById("formSubtitle");
+      const nameInput = document.getElementById("fullName");
+      const nameLabel = document.getElementById("nameLabel");
+      const password = document.getElementById("password");
+      const submit = document.getElementById("submitButton");
+      const message = document.getElementById("formMessage");
+      function switchTab(mode) {
+        window.authMode = mode;
+        const registering = mode === "register";
+        loginTab.classList.toggle("active", !registering);
+        registerTab.classList.toggle("active", registering);
+        nameInput.classList.toggle("hidden", !registering);
+        nameLabel.classList.toggle("hidden", !registering);
+        nameInput.required = registering;
+        password.autocomplete = registering ? "new-password" : "current-password";
+        title.textContent = registering ? "Daftar admin" : "Selamat datang kembali";
+        subtitle.textContent = registering
+          ? "Buat akun. Akses admin menunggu persetujuan admin utama."
+          : "Masuk menggunakan akun administrator.";
+        submit.textContent = registering ? "Daftar akun" : "Masuk";
+        message.textContent = "";
+        document.dispatchEvent(new CustomEvent("auth-mode-change", { detail: mode }));
+      }
+      loginTab.addEventListener("click", () => switchTab("login"));
+      registerTab.addEventListener("click", () => switchTab("register"));
+    })();
+  </script>
+  <script type="module" src="assets/js/auth.js"></script>
+</body>
+</html>

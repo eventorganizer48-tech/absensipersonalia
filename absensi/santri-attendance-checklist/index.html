@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistem absensi dan manajemen tugas panitia.">
+  <title>Santri Attendance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">SE</span>
+      <span><strong>Sidogiri</strong><small>Expo</small></span>
+    </a>
+    <a class="admin-entry" href="login.html">
+      <span>Masuk Admin</span><span class="avatar"><i data-lucide="user-round"></i>●</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span> PANITIA MANAGEMENT SYSTEM</span>
+        <h1>Hadir, Khidmah,<br><em>selesaikan tugas.</em></h1>
+        <p>Satu tempat untuk mencatat kehadiran, menerima tugas harian, dan memantau progres pekerjaan panitia.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="absensi.html">Masuk ke sistem <span>→</span></a>
+          <a class="button button-quiet" href="#fitur">Jelajahi fitur</a>
+        </div>
+        <div class="hero-note"><span class="note-icon">✓</span> Absensi dan tugas tercatat dalam satu sistem</div>
+      </div>
+      <div class="preview-card">
+        <div class="preview-head"><div><span class="muted-label">RINGKASAN HARI INI</span><h3>Aktivitas panitia</h3></div><span class="preview-date">HARI INI</span></div>
+        <div class="metric-grid">
+          <div class="metric"><span>Total panitia</span><strong>—</strong><small>Data akan tampil setelah login</small></div>
+          <div class="metric"><span>Tugas aktif</span><strong>—</strong><small>Monitoring pekerjaan</small></div>
+        </div>
+        <div class="preview-task">
+          <div class="task-icon">✓</div><div><strong>Daftar tugas harian</strong><small>Checklist pekerjaan panitia</small></div><span class="task-arrow">→</span>
+        </div>
+        <div class="preview-task">
+          <div class="task-icon blue">◷</div><div><strong>Absensi masuk & keluar</strong><small>Catatan waktu kehadiran</small></div><span class="task-arrow">→</span>
+        </div>
+        <div class="preview-foot"><span class="live-dot"></span> Powered By Bhie</div>
+      </div>
+    </section>
+
+    <section class="feature-section" id="fitur">
+      <div class="section-heading"><span class="eyebrow">FITUR UTAMA</span><h2>Semua aktivitas dalam satu dashboard.</h2><p>Dirancang untuk memudahkan admin mengelola dan panitia menyelesaikan tanggung jawabnya.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-symbol">◷</span><h3>Absensi masuk & keluar</h3><p>Pencatatan waktu kehadiran dengan dokumentasi foto.</p></article>
+        <article class="feature-card"><span class="feature-symbol">☑</span><h3>Tugas harian</h3><p>Tugas langsung tampil setelah panitia melakukan absensi masuk.</p></article>
+        <article class="feature-card"><span class="feature-symbol">↗</span><h3>Monitoring progres</h3><p>Admin memantau tugas aktif, selesai, dan riwayat pekerjaan.</p></article>
+        <article class="feature-card"><span class="feature-symbol">▤</span><h3>Laporan & rekap</h3><p>Rekap kehadiran dan pekerjaan yang dapat diekspor ke Excel.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>© 2026 Santri Attendance</span><span>Panitia Management System</span></footer>
+  <script src="https://unpkg.com/lucide@latest"></script>
+<script>lucide.createIcons();</script>
+
+<script type="module" src="assets/js/home-dashboard.js"></script>
+</body>
+</html>

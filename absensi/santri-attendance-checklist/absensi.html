@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absensi Personalia | Santri Attendance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+
+/* =====================================
+   LATAR BELAKANG EXPO
+===================================== */
+body {
+  background-color: #14243b !important;
+  background-image:
+    linear-gradient(rgba(20, 36, 59, 0.10), rgba(20, 36, 59, 0.10)),
+    url("assets/img/logo-expo.png") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  min-height: 100vh;
+}
+
+/* =====================================
+   TATA LETAK HALAMAN ABSENSI
+===================================== */
+.attendance-wrap {
+  max-width: 920px;
+  margin: 48px auto;
+  padding: 0 22px 70px;
+}
+
+.attendance-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.attendance-head h1 {
+  font: 800 clamp(30px, 5vw, 44px) Manrope;
+  color: #10233e;
+  margin: 14px 0 8px;
+}
+
+.attendance-head p {
+  color: #263c59;
+  font-size: 14px;
+}
+
+.attendance-panel,
+.checklist-panel {
+  background: rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  border-radius: 20px;
+  box-shadow: 0 8px 35px rgba(15, 30, 50, 0.18);
+  color: #14243b !important;
+}
+
+.attendance-panel {
+  max-width: 620px;
+  margin: auto;
+  padding: 28px;
+}
+
+.checklist-panel {
+  max-width: 620px;
+  margin: 18px auto 0;
+  padding: 26px;
+}
+
+/* =====================================
+   JAM DIGITAL
+===================================== */
+.clock {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.clock strong {
+  display: block;
+  font: 800 40px Manrope;
+  color: #10233e;
+}
+
+.clock span {
+  font-size: 12px;
+  color: #263c59;
+}
+
+/* =====================================
+   FORM ABSENSI
+===================================== */
+.attendance-panel label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  margin: 15px 0 8px;
+  color: #14243b;
+}
+
+.attendance-panel input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 9px;
+  font: 14px "DM Sans";
+  background: rgba(255,255,255,.78);
+  color: #14243b;
+  box-sizing: border-box;
+}
+
+.attendance-panel input::placeholder {
+  color: #65758a;
+}
+
+.id-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.id-row button {
+  white-space: nowrap;
+}
+
+/* =====================================
+   IDENTITAS PANITIA
+===================================== */
+.person-card {
+  display: none;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+  padding: 17px;
+  background: rgba(255,255,255,.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 14px;
+}
+
+.person-card.visible {
+  display: flex;
+}
+
+.person-photo {
+  width: 86px;
+  height: 86px;
+  min-width: 86px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e5edf6;
+  display: grid;
+  place-items: center;
+  color: #263c59;
+  font-size: 14px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.person-info strong {
+  display: block;
+  font: 700 17px Manrope;
+  color: #10233e;
+  margin-bottom: 5px;
+}
+
+.person-info span {
+  display: block;
+  color: #263c59;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* =====================================
+   TOMBOL ABSENSI
+===================================== */
+.attendance-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.attendance-actions button {
+  width: 100%;
+}
+
+.attendance-actions button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.hint,
+.status {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #263c59;
+  margin: 15px 0 0;
+}
+
+.hint {
+  text-align: center;
+}
+
+.status {
+  min-height: 18px;
+}
+
+/* =====================================
+   CHECKLIST TUGAS
+===================================== */
+.checklist-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.checklist-heading h2 {
+  font: 800 21px Manrope;
+  color: #10233e;
+  margin: 7px 0 5px;
+}
+
+.checklist-heading p {
+  font-size: 12px;
+  color: #263c59;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.task-count {
+  background: rgba(234,242,252,.9);
+  color: #2878d4;
+  padding: 8px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.task-summary {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.task-summary > div {
+  background: rgba(255,255,255,.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.task-summary strong {
+  display: block;
+  color: #10233e;
+  font: 800 23px Manrope;
+}
+
+.task-summary span {
+  display: block;
+  color: #263c59;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.task-list {
+  display: grid;
+  gap: 11px;
+}
+
+.task-item {
+  background: rgba(255,255,255,.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 13px;
+  padding: 15px;
+  display: grid;
+  gap: 9px;
+}
+
+.task-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.task-item h3 {
+  font: 700 14px Manrope;
+  color: #10233e;
+  margin: 0;
+}
+
+.task-description {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #263c59;
+  white-space: pre-wrap;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  color: #263c59;
+  font-size: 11px;
+}
+
+.task-status {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: #fff3dc;
+  color: #94651b;
+  white-space: nowrap;
+}
+
+.task-status.completed {
+  background: #e5f6ec;
+  color: #237849;
+}
+
+.task-complete {
+  justify-self: start;
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 13px;
+  background: #14243b;
+  color: white;
+  font: 700 11px "DM Sans";
+  cursor: pointer;
+}
+
+.task-complete:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.task-empty {
+  padding: 22px 14px;
+  text-align: center;
+  background: rgba(255,255,255,.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px dashed rgba(255,255,255,.85);
+  border-radius: 12px;
+  color: #263c59;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+@media(max-width:520px) {
+  .attendance-panel,
+  .checklist-panel {
+    padding: 19px;
+  }
+
+  .attendance-wrap {
+    margin-top: 28px;
+  }
+
+  .id-row {
+    grid-template-columns: 1fr;
+  }
+
+  .attendance-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .clock strong {
+    font-size: 35px;
+  }
+
+  .person-photo {
+    width: 74px;
+    height: 74px;
+    min-width: 74px;
+  }
+
+  .checklist-heading {
+    flex-direction: column;
+  }
+
+  .task-summary {
+    gap: 7px;
+  }
+
+  .task-summary > div {
+    padding: 10px;
+  }
+
+  .task-summary strong {
+    font-size: 20px;
+  }
+}
+/* =====================================
+   FINAL TEXT CONTRAST - SANTRI ATTENDANCE
+===================================== */
+
+/* Judul utama */
+.attendance-head h1 {
+  color: #10213a !important;
+  text-shadow: 0 2px 8px rgba(255,255,255,.85) !important;
+  font-weight: 800 !important;
+}
+
+.attendance-head p {
+  color: #263b57 !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 5px rgba(255,255,255,.95) !important;
+}
+
+/* Semua tulisan dalam panel */
+.attendance-panel,
+.checklist-panel {
+  color: #14243b !important;
+}
+
+/* Jam digital */
+.clock strong {
+  color: #10213a !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+}
+
+.clock span {
+  color: #425671 !important;
+  font-weight: 600 !important;
+}
+
+/* Label ID */
+.attendance-panel label {
+  color: #14243b !important;
+  font-weight: 800 !important;
+}
+
+/* Identitas panitia */
+.person-info strong {
+  color: #10213a !important;
+  font-weight: 800 !important;
+}
+
+.person-info span {
+  color: #263b57 !important;
+  font-weight: 600 !important;
+}
+
+/* Tulisan informasi dan status */
+.status,
+.hint {
+  color: #263b57 !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 4px rgba(255,255,255,.9) !important;
+}
+
+/* Judul checklist */
+.checklist-heading h2 {
+  color: #10213a !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 5px rgba(255,255,255,.8) !important;
+}
+
+.checklist-heading p {
+  color: #344b68 !important;
+  font-weight: 600 !important;
+}
+
+/* Label DAILY TASK MANAGEMENT */
+.eyebrow {
+  color: #075fc4 !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 3px rgba(255,255,255,.9) !important;
+}
+
+/* Angka ringkasan tugas */
+.task-summary strong {
+  color: #10213a !important;
+  font-weight: 800 !important;
+}
+
+.task-summary span {
+  color: #344b68 !important;
+  font-weight: 600 !important;
+}
+
+/* Jumlah tugas */
+.task-count {
+  color: #0755ad !important;
+  font-weight: 800 !important;
+}
+
+/* Isi daftar tugas */
+.task-item h3 {
+  color: #10213a !important;
+  font-weight: 800 !important;
+}
+
+.task-description,
+.task-meta {
+  color: #344b68 !important;
+  font-weight: 600 !important;
+}
+
+/* Status tugas */
+.task-status {
+  font-weight: 800 !important;
+}
+
+/* Pesan ketika belum ada tugas */
+.task-empty {
+  color: #344b68 !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+
+/* Tulisan input */
+.attendance-panel input {
+  color: #14243b !important;
+  font-weight: 600 !important;
+}
+
+.attendance-panel input::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+/* Tombol */
+.attendance-panel button {
+  font-weight: 800 !important;
+}
+
+/* Pastikan tulisan tidak ikut memudar */
+.attendance-panel *,
+.checklist-panel * {
+  opacity: 1 !important;
+}
+/* BACKGROUND KHUSUS HALAMAN ABSENSI */
+body.attendance-page {
+  background-color: #14243b !important;
+  background-image:
+    linear-gradient(
+      rgba(20, 36, 59, 0.08),
+      rgba(20, 36, 59, 0.08)
+    ),
+    url("assets/img/logo-expo.png") !important;
+
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  min-height: 100vh;
+}
+  </style>
+</head>
+<body class="attendance-page">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">SE</span><span><strong>Sidogiri</strong><small>Expo</small></span></a>
+    <a class="admin-entry" href="login.html"><span>Masuk Admin</span><span class="avatar">●</span></a>
+  </header>
+  <main class="attendance-wrap">
+    <div class="attendance-head">
+      <span class="eyebrow" style="justify-content:center">PANITIA MANAGEMENT SYSTEM</span>
+      <h1>Absensi Personalia</h1>
+      <p>Masukkan ID panitia untuk menampilkan identitas dan melakukan absensi.</p>
+    </div>
+    <section class="attendance-panel">
+      <div class="clock"><strong id="clock">--:--:--</strong><span id="dateText">Memuat tanggal...</span></div>
+      <label for="committeeId">ID PPS </label>
+      <div class="id-row">
+        <input id="committeeId" type="text" autocomplete="off" placeholder="Contoh: 14450000">
+        <button class="button button-primary" id="findButton" type="button">Cari ID</button>
+      </div>
+      <div class="person-card" id="personCard">
+        <div class="person-photo" id="personPhoto">Foto panitia</div>
+        <div class="person-info">
+          <strong id="personName">Nama panitia</strong>
+          <span id="personRoom">Kamar: —</span>
+          <span id="personId">ID: —</span>
+        </div>
+      </div>
+      <div class="attendance-actions">
+        <button class="button button-primary" id="checkIn" type="button" disabled>Absen Masuk</button>
+        <button class="button button-quiet" id="checkOut" type="button" disabled>Absen Keluar</button>
+      </div>
+      <p class="status" id="statusMessage">Masukkan ID lalu tekan Cari ID. Nama, kamar, dan foto akan muncul jika ID ditemukan.</p>
+      <p class="hint">Tidak ada password atau PIN panitia. Data identitas akan dicocokkan dengan database panitia.</p>
+    </section>
+
+    <section class="checklist-panel" id="checklistPanel" aria-live="polite">
+      <div class="checklist-heading">
+        <div>
+          <span class="eyebrow">DAILY TASK MANAGEMENT</span>
+          <h2>Checklist Pekerjaan Saya</h2>
+          <p>Tugas yang diberikan admin kepada panitia ini.</p>
+        </div>
+        <span class="task-count" id="taskTotal">0 Tugas</span>
+      </div>
+      <div class="task-summary">
+        <div><strong id="taskDone">0</strong><span>Selesai</span></div>
+        <div><strong id="taskPending">0</strong><span>Belum selesai</span></div>
+        <div><strong id="taskProgress">0%</strong><span>Progres</span></div>
+      </div>
+      <div class="task-list" id="taskList">
+        <div class="task-empty">Masukkan ID panitia dan tekan Cari ID untuk melihat tugas.</div>
+      </div>
+      <p class="status" id="taskMessage"></p>
+    </section>
+  </main>
+  <script type="module" src="assets/js/attendance.js"></script>
+</body>
+</html>

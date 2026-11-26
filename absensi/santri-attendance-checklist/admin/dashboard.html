@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Admin | Santri Attendance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+    #memberPhoto {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #dce5ef;
+  border-radius: 8px;
+  background: #fff;
+  font: 12px 'DM Sans';
+  color: #53657b;
+}
+body{background:#f3f6fb}.shell{max-width:1360px;margin:28px auto;padding:0 22px}.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.heading h1{font:800 28px Manrope;color:#14243b;margin:0}.heading p,.muted{font-size:12px;color:#74849a}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px}.side,.panel{background:#fff;border:1px solid #e3eaf2;border-radius:16px;padding:19px;box-shadow:0 8px 26px #19345108}.side button{width:100%;text-align:left;border:0;background:transparent;padding:12px;border-radius:9px;color:#53657b;font:600 12px 'DM Sans';cursor:pointer;margin:2px 0}.side button.active{background:#eaf2fc;color:#236fc6}.section{display:none}.section.active{display:block}.panel h2{font:700 18px Manrope;color:#14243b;margin:0 0 6px}.panel h3{font:700 14px Manrope;color:#14243b;margin:20px 0 10px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0}.stat{background:#f5f8fc;border-radius:12px;padding:15px}.stat span{font-size:11px;color:#718096}.stat strong{display:block;font:800 24px Manrope;color:#14243b;margin-top:7px}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field label{display:block;font-size:11px;font-weight:700;color:#53657b;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;box-sizing:border-box;border:1px solid #dce5ef;border-radius:8px;padding:11px;font:13px 'DM Sans';background:#fff}.field textarea{min-height:72px;resize:vertical}.btn{border:0;border-radius:8px;padding:11px 14px;font:700 12px 'DM Sans';cursor:pointer}.primary{background:#2878d4;color:white}.soft{background:#edf3fa;color:#31516f}.danger{background:#fff0f0;color:#b83c3c}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.table-wrap{overflow:auto;margin-top:15px}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;border-bottom:1px solid #edf1f5;padding:11px 10px;font-size:12px;vertical-align:top}th{background:#f7f9fc;color:#718096;font-weight:700}.msg{font-size:12px;color:#2878d4;min-height:18px;margin:10px 0}.pill{display:inline-block;border-radius:20px;padding:4px 8px;background:#eaf2fc;color:#246bb7;font-size:10px;font-weight:700}.inline{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.inline .field{min-width:160px}.section-note{background:#f6f9fd;border-radius:10px;padding:12px;font-size:11px;color:#61738a;line-height:1.6;margin:12px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:4px;padding:9px}.side button{white-space:nowrap;width:auto}.grid{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.fields{grid-template-columns:1fr}.heading{align-items:flex-start;gap:10px;flex-direction:column}}
+</style></head><body>
+<header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">SA</span><span><strong>SANTRI</strong><small>ATTENDANCE</small></span></a><a class="admin-entry" href="../index.html">Lihat halaman absensi</a></header>
+<main class="shell">
+<div class="heading"><div><h1>Dashboard Admin</h1><p>Kelola panitia, absensi, pekerjaan harian, dan laporan.</p></div><span class="pill">SUPER ADMIN / ADMIN</span></div>
+<div class="layout">
+<nav class="side">
+<button class="active" data-tab="members">Data Panitia</button>
+
+<button
+  data-tab="adminApprovals"
+  id="adminApprovalTab"
+  hidden
+>
+  Persetujuan Admin
+</button>
+
+<button data-tab="attendance">Kontrol Absensi</button>
+<button data-tab="tasks">Pekerjaan Harian</button>
+<button data-tab="reports">Laporan Checklist</button>
+<button id="logout">Keluar Admin</button>
+</nav>
+<div>
+<section class="panel section active" id="members">
+<h2>Manajemen Panitia</h2><p class="muted">Tambah manual atau import Excel. ID yang sama akan memperbarui data lama.</p>
+<form id="memberForm"><div class="fields">
+<div class="field"><label>ID Panitia *</label><input id="committeeId" required placeholder="PNT-001"></div>
+<div class="field"><label>Nama lengkap *</label><input id="fullName" required placeholder="Nama panitia"></div>
+<div class="field"><label>Kamar</label><input id="room" placeholder="Kamar A1"></div><div class="field">
+  <label>Foto Panitia</label>
+  <input
+    type="file"
+    id="memberPhoto"
+    accept="image/png,image/jpeg,image/webp"
+  >
+  <small class="muted">Format JPG, PNG, atau WEBP.</small>
+</div>
+</div><div class="actions"><button class="btn primary">Simpan Panitia</button><button class="btn soft" type="reset">Kosongkan</button></div></form>
+<h3>Import dari Excel</h3><p class="muted">Kolom: ID Panitia, Nama, Kamar, Foto (opsional), Aktif (opsional).</p>
+<div class="actions"><button class="btn soft" id="templateBtn">Unduh Template Excel</button><label class="btn primary" for="excelFile">Pilih File Excel</label><input id="excelFile" type="file" accept=".xlsx,.xls" hidden></div>
+<div class="muted" id="importPreview">Belum ada file dipilih.</div><div class="actions"><button class="btn primary" id="importBtn" disabled>Import / Perbarui Data</button></div>
+<div class="actions">
+  <button class="btn danger" id="deleteAllMembers" type="button">
+    Hapus Semua Panitia
+  </button>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nama</th>
+        <th>Kamar</th>
+        <th>Status</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody id="membersBody"></tbody>
+  </table>
+</div>
+</section>
+
+<section class="panel section" id="attendance">
+<h2>Kontrol Absensi Masuk & Keluar</h2><p class="muted">Atur jam absensi dan pantau catatan kehadiran panitia.</p>
+<div class="fields">
+<div class="field"><label>Mulai absen masuk</label><input type="time" id="inStart"></div>
+<div class="field"><label>Batas absen masuk</label><input type="time" id="inEnd"></div>
+<div class="field"><label>Mulai absen keluar</label><input type="time" id="outStart"></div>
+<div class="field"><label>Batas absen keluar</label><input type="time" id="outEnd"></div>
+</div><div class="actions"><button class="btn primary" id="saveSettings">Simpan Jam Absensi</button><button class="btn soft" id="loadAttendance">Muat Laporan Absensi</button></div>
+<div class="section-note">Pengaturan jam ini disimpan sebagai aturan sistem. Pencatatan absensi panitia dari halaman publik memerlukan integrasi endpoint validasi berikutnya.</div>
+<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>ID</th><th>Nama</th><th>Absen Masuk</th><th>Absen Keluar</th></tr></thead><tbody id="attendanceBody"><tr><td colspan="5">Klik Muat Laporan Absensi.</td></tr></tbody></table></div>
+</section>
+
+<section class="panel section" id="tasks">
+<h2>Pengelolaan Pekerjaan Harian</h2><p class="muted">Tambah pekerjaan, tentukan penanggung jawab, dan arsipkan pekerjaan yang dihapus.</p>
+<form id="taskForm"><div class="fields">
+<div class="field"><label>Nama pekerjaan *</label><input id="taskTitle" required placeholder="Contoh: Menyiapkan ruang acara"></div>
+<div class="field"><label>Lokasi</label><input id="taskLocation" placeholder="Aula utama"></div>
+<div class="field"><label>Mulai tanggal *</label><input id="taskStart" type="date" required></div>
+<div class="field"><label>Batas penyelesaian *</label><input id="taskDue" type="date" required></div>
+<div class="field"><label>Ditugaskan kepada</label><select id="taskAssignees" multiple size="4"></select></div>
+<div class="field"><label>Deskripsi</label><textarea id="taskDescription" placeholder="Rincian pekerjaan..."></textarea></div>
+</div><div class="actions"><button class="btn primary">Tambah Pekerjaan</button><button class="btn soft" type="reset">Kosongkan</button></div></form>
+<h3>Daftar pekerjaan aktif</h3>
+<div class="table-wrap"><table><thead><tr><th>Pekerjaan</th><th>Periode</th><th>Penanggung jawab</th><th>Progres</th><th>Aksi</th></tr></thead><tbody id="tasksBody"></tbody></table></div>
+</section>
+
+<section class="panel section" id="reports">
+<h2>Laporan Checklist Pekerjaan Panitia</h2><p class="muted">Pantau pekerjaan yang sudah selesai, sedang dikerjakan, dan belum dicentang.</p>
+<div class="inline"><div class="field"><label>Tanggal mulai</label><input id="reportFrom" type="date"></div><div class="field"><label>Tanggal akhir</label><input id="reportTo" type="date"></div><button class="btn primary" id="runReport">Tampilkan Laporan</button><button class="btn soft" id="exportReport">Ekspor CSV</button></div>
+<div class="grid"><div class="stat"><span>Total penugasan</span><strong id="rTotal">0</strong></div><div class="stat"><span>Selesai</span><strong id="rDone">0</strong></div><div class="stat"><span>Dikerjakan</span><strong id="rProgress">0</strong></div><div class="stat"><span>Belum selesai</span><strong id="rPending">0</strong></div></div>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Panitia</th><th>Pekerjaan</th><th>Batas</th><th>Status Checklist</th><th>Waktu selesai</th></tr></thead><tbody id="reportBody"></tbody></table></div>
+</section>
+<div class="msg" id="message" role="status"></div>
+
+<section class="panel section" id="adminApprovals">
+  <h2>Persetujuan Admin</h2>
+  <p class="muted">
+    Periksa akun yang meminta akses sebagai admin.
+  </p>
+
+  <div class="actions">
+    <button class="btn primary" id="reloadAdminRequests">
+      Muat Permintaan
+    </button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Tanggal Daftar</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="adminRequestsBody">
+        <tr>
+          <td colspan="3">Memuat permintaan admin...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script type="module" src="../assets/js/admin-dashboard.js"></script>
+</body></html>
